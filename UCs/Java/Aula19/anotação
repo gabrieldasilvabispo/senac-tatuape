@@ -107,4 +107,23 @@ depois fomos no produtocontroller e fizemos:
 	
 	
 	}
+
+
+depois adicionamos um evento no botão sair: btnSair = new JButton("Sair");
+        //Evento do Botão sair
+        btnSair.addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		int resposta = JOptionPane.showConfirmDialog(null, "Deseja realmente sair do sistema", 
+        				"Confirmar saída", JOptionPane.YES_NO_OPTION);
+        		
+        		
+        		System.out.print(resposta);
+        		if(resposta == 0) {
+        			System.exit(0);
+        		}
+        		
+        		
+        	}
+        });
+        //fim do evento - botão sair
 	
