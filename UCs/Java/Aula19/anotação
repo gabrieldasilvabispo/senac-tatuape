@@ -1,0 +1,110 @@
+nesta aula colocamos card no main para ver o total de produto cadastrado, produtos com estoque abaixo do mínimo cadastrado, e produtos em sem estoque primeiro no main criamos :atualizarDashboard(); depois,//Metodo para atualizar o Dashboard
+	private void atualizarDashboard() {
+		//Card quantidade de produtos
+		int totalProduto = controllerProduto.contarProdutos();
+		lblDashQuantidade.setText(String.valueOf(totalProduto));
+		
+		//Card produtos estoque baixo
+		int estoqueBaixo = controllerProduto.contarEstoqueBaixo();
+		lblDashRepor.setText(String.valueOf(estoqueBaixo));
+				
+				
+				
+		//Card produtos estoque zerado
+		int estoqueZerado = controllerProduto.contarEstoqueZerado();
+		lblDashZerado.setText(String.valueOf(estoqueZerado));		
+
+ainda no main também criamos la em cima ProdutoController controllerProduto = new ProdutoController();
+
+depois fomos no produtocontroller e fizemos: 
+	public int contarProdutos() {
+		try {
+			String sql = """
+					select count(*) as total from produtos
+					""";
+			
+			Connection con = database.conectar();
+			PreparedStatement stmt = con.prepareStatement(sql);
+			ResultSet rs = stmt.executeQuery();
+			
+			int total = 0;
+			if(rs.next()) {
+				total= rs.getInt("total");
+			}
+			
+			rs.close();
+			stmt.close();
+			con.close();
+			
+			return total;
+			
+			
+		} catch (Exception e) {
+			System.out.println("Erro ao contar produtos" + e);
+			return 0;
+		}
+	}
+	//Card Estoque baixo
+	public int contarEstoqueBaixo() {
+		try {
+			String sql = """
+					select count(*) as total from produtos
+					where quantidade <= estoqueMinimo
+					and quantidade != 0
+					""";
+			
+			Connection con = database.conectar();
+			PreparedStatement stmt = con.prepareStatement(sql);
+			ResultSet rs = stmt.executeQuery();
+			
+			int total = 0;
+			if(rs.next()) {
+				total= rs.getInt("total");
+			}
+			
+			rs.close();
+			stmt.close();
+			con.close();
+			
+			return total;
+			
+			
+		} catch (Exception e) {
+			System.out.println("Erro ao contar produtos" + e);
+			return 0;
+		}
+	}
+	//Card produtos com estoque Zerado
+	public int contarEstoqueZerado() {
+		try {
+			String sql = """
+					select count(*) as total 
+					from produtos
+					where quantidade = 0
+					""";
+			
+			Connection con = database.conectar();
+			PreparedStatement stmt = con.prepareStatement(sql);
+			ResultSet rs = stmt.executeQuery();
+			
+			int total = 0;
+			if(rs.next()) {
+				total= rs.getInt("total");
+			}
+			
+			rs.close();
+			stmt.close();
+			con.close();
+			
+			return total;
+			
+			
+		} catch (Exception e) {
+			System.out.println("Erro ao contar produtos" + e);
+			return 0;
+		}
+	}
+	
+	
+	}
+	
