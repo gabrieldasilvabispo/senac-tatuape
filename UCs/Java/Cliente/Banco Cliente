@@ -1,0 +1,10 @@
+CREATE TABLE clientes (
+    idCliente INT AUTO_INCREMENT,
+    nome VARCHAR(50) NOT NULL,
+    fone VARCHAR(20) NOT NULL,
+    email VARCHAR(50),
+    site VARCHAR(100),
+    PRIMARY KEY (idCliente)
+) DEFAULT CHARSET = utf8;
+
+select * from clientes;
