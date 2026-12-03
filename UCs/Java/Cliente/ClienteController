@@ -3,6 +3,7 @@ package controller;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Types;
 
 import database.Database;
 import model.Cliente;
@@ -16,21 +17,25 @@ public class ClienteController {
 	public boolean adicionar(Cliente cliente) {
 		try {
 			String sql = """
-					insert into clientes(nome, fone, email, site)
-					values(?, ?, ?, ?)
+					insert into clientes(nome, fone, email)
+					values(?, ?, ?)
 					""";
 
 			Connection con = database.conectar();
 			PreparedStatement stmt = con.prepareStatement(sql);
 
-			stmt.setString(1, cliente.getNome());
-			stmt.setString(2, cliente.getFone());
-			stmt.setString(3, cliente.getEmail());
+			stmt.setString(1, cliente.getNome().trim());
 
-			if (cliente.getSite() == null || cliente.getSite().isBlank()) {
-				stmt.setNull(4, java.sql.Types.VARCHAR);
+			if (cliente.getFone() == null || cliente.getFone().isBlank()) {
+				stmt.setNull(2, Types.VARCHAR);
 			} else {
-				stmt.setString(4, cliente.getSite());
+				stmt.setString(2, cliente.getFone().trim());
+			}
+
+			if (cliente.getEmail() == null || cliente.getEmail().isBlank()) {
+				stmt.setNull(3, Types.VARCHAR);
+			} else {
+				stmt.setString(3, cliente.getEmail().trim());
 			}
 
 			stmt.executeUpdate();
@@ -51,7 +56,7 @@ public class ClienteController {
 	public Cliente buscarCliente(String nome) {
 		try {
 			String sql = """
-					select idCliente, nome, fone, email, site
+					select idCliente, nome, fone, email
 					from clientes
 					where nome like ?
 					""";
@@ -71,7 +76,6 @@ public class ClienteController {
 				cliente.setNome(rs.getString("nome"));
 				cliente.setFone(rs.getString("fone"));
 				cliente.setEmail(rs.getString("email"));
-				cliente.setSite(rs.getString("site"));
 			}
 
 			rs.close();
@@ -92,24 +96,28 @@ public class ClienteController {
 		try {
 			String sql = """
 					update clientes
-					set nome = ?, fone = ?, email = ?, site = ?
+					set nome = ?, fone = ?, email = ?
 					where idCliente = ?
 					""";
 
 			Connection con = database.conectar();
 			PreparedStatement stmt = con.prepareStatement(sql);
 
-			stmt.setString(1, cliente.getNome());
-			stmt.setString(2, cliente.getFone());
-			stmt.setString(3, cliente.getEmail());
+			stmt.setString(1, cliente.getNome().trim());
 
-			if (cliente.getSite() == null || cliente.getSite().isBlank()) {
-				stmt.setNull(4, java.sql.Types.VARCHAR);
+			if (cliente.getFone() == null || cliente.getFone().isBlank()) {
+				stmt.setNull(2, Types.VARCHAR);
 			} else {
-				stmt.setString(4, cliente.getSite());
+				stmt.setString(2, cliente.getFone().trim());
 			}
 
-			stmt.setInt(5, cliente.getIdCliente());
+			if (cliente.getEmail() == null || cliente.getEmail().isBlank()) {
+				stmt.setNull(3, Types.VARCHAR);
+			} else {
+				stmt.setString(3, cliente.getEmail().trim());
+			}
+
+			stmt.setInt(4, cliente.getIdCliente());
 
 			stmt.executeUpdate();
 
