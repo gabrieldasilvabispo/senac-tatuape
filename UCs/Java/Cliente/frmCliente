@@ -15,6 +15,8 @@ import com.formdev.flatlaf.FlatLightLaf;
 import controller.ClienteController;
 import model.Cliente;
 import utils.Validador;
+import javax.swing.ImageIcon;
+import java.awt.Toolkit;
 
 public class frmCliente extends JDialog {
 
@@ -23,7 +25,7 @@ public class frmCliente extends JDialog {
 	ClienteController controllerCliente = new ClienteController();
 	Cliente cliente = new Cliente();
 
-	private JButton btnAdicionarCliente;
+	private JButton btnAdicionar;
 	private JButton btnBuscarCliente;
 	private JButton btnDeletarCliente;
 	private JButton btnLimparCliente;
@@ -32,7 +34,6 @@ public class frmCliente extends JDialog {
 	private JTextField textFone;
 	private JTextField textCliente;
 	private JTextField textEmail;
-	private JTextField textSite;
 
 	public static void main(String[] args) {
 		FlatLightLaf.setup();
@@ -46,10 +47,11 @@ public class frmCliente extends JDialog {
 	}
 
 	public frmCliente() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(frmCliente.class.getResource("/img/clientes.png")));
 		setModal(true);
 		setResizable(false);
 		setTitle("Clientes");
-		setBounds(100, 100, 520, 300);
+		setBounds(100, 100, 506, 349);
 		getContentPane().setLayout(null);
 		setLocationRelativeTo(null);
 
@@ -71,7 +73,7 @@ public class frmCliente extends JDialog {
 
 		textCliente = new JTextField();
 		textCliente.setColumns(10);
-		textCliente.setBounds(70, 59, 220, 20);
+		textCliente.setBounds(70, 59, 220, 27);
 		textCliente.setDocument(new Validador(50));
 		getContentPane().add(textCliente);
 
@@ -82,46 +84,32 @@ public class frmCliente extends JDialog {
 
 		textEmail = new JTextField();
 		textEmail.setColumns(10);
-		textEmail.setBounds(70, 93, 220, 20);
+		textEmail.setBounds(70, 93, 220, 24);
 		textEmail.setDocument(new Validador(50));
 		getContentPane().add(textEmail);
 
-		JLabel lblSite = new JLabel("Site");
-		lblSite.setFont(new Font("Arial", Font.PLAIN, 13));
-		lblSite.setBounds(10, 128, 50, 27);
-		getContentPane().add(lblSite);
-
-		textSite = new JTextField();
-		textSite.setColumns(10);
-		textSite.setBounds(70, 128, 220, 20);
-		textSite.setDocument(new Validador(100));
-		getContentPane().add(textSite);
-
 		JLabel lblFone = new JLabel("Fone");
 		lblFone.setFont(new Font("Arial", Font.PLAIN, 13));
-		lblFone.setBounds(10, 155, 50, 27);
+		lblFone.setBounds(10, 128, 50, 27);
 		getContentPane().add(lblFone);
 
 		textFone = new JTextField();
 		textFone.setColumns(10);
-		textFone.setBounds(70, 158, 150, 20);
+		textFone.setBounds(70, 131, 220, 24);
 		textFone.setDocument(new Validador(20));
 		getContentPane().add(textFone);
 
-		btnAdicionarCliente = new JButton("Adicionar");
-		btnAdicionarCliente.addActionListener(new ActionListener() {
+		btnAdicionar = new JButton("");
+		btnAdicionar.setIcon(new ImageIcon(frmCliente.class.getResource("/img/clienteadicionar.png")));
+		btnAdicionar.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (textCliente.getText().isBlank()) {
 					JOptionPane.showMessageDialog(null, "Preencha o nome do cliente");
 					textCliente.requestFocus();
-				} else if (textFone.getText().isBlank()) {
-					JOptionPane.showMessageDialog(null, "Preencha o telefone do cliente");
-					textFone.requestFocus();
 				} else {
 					cliente.setNome(textCliente.getText());
 					cliente.setFone(textFone.getText());
 					cliente.setEmail(textEmail.getText());
-					cliente.setSite(textSite.getText());
 
 					boolean sucesso = controllerCliente.adicionar(cliente);
 					if (sucesso) {
@@ -133,10 +121,11 @@ public class frmCliente extends JDialog {
 				}
 			}
 		});
-		btnAdicionarCliente.setBounds(10, 206, 95, 23);
-		getContentPane().add(btnAdicionarCliente);
+		btnAdicionar.setBounds(0, 235, 95, 75);
+		getContentPane().add(btnAdicionar);
 
-		btnBuscarCliente = new JButton("Buscar");
+		btnBuscarCliente = new JButton("");
+		btnBuscarCliente.setIcon(new ImageIcon(frmCliente.class.getResource("/img/buscar.png")));
 		btnBuscarCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (textCliente.getText().isBlank()) {
@@ -149,10 +138,9 @@ public class frmCliente extends JDialog {
 						cliente = clienteEncontrado;
 						textId.setText(String.valueOf(clienteEncontrado.getIdCliente()));
 						textCliente.setText(clienteEncontrado.getNome());
-						textFone.setText(clienteEncontrado.getFone());
+						textFone.setText(clienteEncontrado.getFone() != null ? clienteEncontrado.getFone() : "");
 						textEmail.setText(clienteEncontrado.getEmail() != null ? clienteEncontrado.getEmail() : "");
-						textSite.setText(clienteEncontrado.getSite() != null ? clienteEncontrado.getSite() : "");
-						btnAdicionarCliente.setEnabled(false);
+						btnAdicionar.setEnabled(false);
 					} else {
 						JOptionPane.showMessageDialog(null, "Cliente não cadastrado");
 						limparClientes();
@@ -160,10 +148,11 @@ public class frmCliente extends JDialog {
 				}
 			}
 		});
-		btnBuscarCliente.setBounds(112, 206, 89, 23);
+		btnBuscarCliente.setBounds(109, 237, 89, 73);
 		getContentPane().add(btnBuscarCliente);
 
-		btnDeletarCliente = new JButton("Excluir");
+		btnDeletarCliente = new JButton("");
+		btnDeletarCliente.setIcon(new ImageIcon(frmCliente.class.getResource("/img/excluir2.png")));
 		btnDeletarCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (textId.getText().isBlank()) {
@@ -186,10 +175,11 @@ public class frmCliente extends JDialog {
 				}
 			}
 		});
-		btnDeletarCliente.setBounds(208, 206, 89, 23);
+		btnDeletarCliente.setBounds(208, 237, 89, 73);
 		getContentPane().add(btnDeletarCliente);
 
-		btnEditarCliente = new JButton("Editar");
+		btnEditarCliente = new JButton("");
+		btnEditarCliente.setIcon(new ImageIcon(frmCliente.class.getResource("/img/updatecliente.png")));
 		btnEditarCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				if (textId.getText().isBlank()) {
@@ -198,15 +188,11 @@ public class frmCliente extends JDialog {
 				} else if (textCliente.getText().isBlank()) {
 					JOptionPane.showMessageDialog(null, "Preencha o nome do cliente");
 					textCliente.requestFocus();
-				} else if (textFone.getText().isBlank()) {
-					JOptionPane.showMessageDialog(null, "Preencha o telefone do cliente");
-					textFone.requestFocus();
 				} else {
 					cliente.setIdCliente(Integer.parseInt(textId.getText()));
 					cliente.setNome(textCliente.getText());
 					cliente.setFone(textFone.getText());
 					cliente.setEmail(textEmail.getText());
-					cliente.setSite(textSite.getText());
 
 					controllerCliente.editarCliente(cliente);
 					JOptionPane.showMessageDialog(null, "Dados do cliente alterados");
@@ -214,16 +200,17 @@ public class frmCliente extends JDialog {
 				}
 			}
 		});
-		btnEditarCliente.setBounds(304, 206, 89, 23);
+		btnEditarCliente.setBounds(307, 235, 89, 75);
 		getContentPane().add(btnEditarCliente);
 
-		btnLimparCliente = new JButton("Limpar");
+		btnLimparCliente = new JButton("");
+		btnLimparCliente.setIcon(new ImageIcon(frmCliente.class.getResource("/img/limpar2.png")));
 		btnLimparCliente.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				limparClientes();
 			}
 		});
-		btnLimparCliente.setBounds(400, 206, 89, 23);
+		btnLimparCliente.setBounds(401, 235, 89, 75);
 		getContentPane().add(btnLimparCliente);
 	}
 
@@ -231,9 +218,8 @@ public class frmCliente extends JDialog {
 		textId.setText(null);
 		textCliente.setText(null);
 		textEmail.setText(null);
-		textSite.setText(null);
 		textFone.setText(null);
 		textCliente.requestFocus();
-		btnAdicionarCliente.setEnabled(true);
+		btnAdicionar.setEnabled(true);
 	}
 }
