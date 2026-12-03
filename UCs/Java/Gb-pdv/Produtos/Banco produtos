@@ -1,0 +1,15 @@
+create table produtos(
+idProduto int auto_increment,
+codigoBarras varchar(20) unique,
+descricao varchar(100) not null,
+categoria varchar(50) not null,
+precoCusto decimal(10, 2) not null,
+precoVenda decimal(10, 2) not null,
+quantidade int not null default 0,
+estoqueMinimo int not null default 0,
+idFornecedor int not null,
+primary key (idProduto),
+constraint fk_produtos_fornecedores
+foreign key(idFornecedor)
+references fornecedores(idFornecedor)
+) default charset = utf8;
