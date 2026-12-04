@@ -141,7 +141,7 @@ public class frmProduto extends JDialog {
 			public void actionPerformed(ActionEvent e) {
 				String selecionado = (String) cboFornecedor.getSelectedItem();
 				
-				if(selecionado != null && !selecionado.equals("Selecionado")) {
+				if(selecionado != null && !selecionado.equals("Selecione")) {
 					
 					String id = selecionado.split(" - ")[0];
 					textIDFornecedor.setText(id);
